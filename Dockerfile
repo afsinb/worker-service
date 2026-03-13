@@ -22,7 +22,6 @@ EXPOSE 8082
 VOLUME ["/app/logs"]
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-  CMD wget -qO- http://localhost:8082/actuator/health || exit 1
+  CMD wget -qO- http://localhost:8082/api/worker/health || exit 1
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
-
