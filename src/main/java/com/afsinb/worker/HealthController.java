@@ -3,6 +3,7 @@ package com.afsinb.worker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.Map;
 
 @Slf4j
@@ -18,9 +19,11 @@ public class HealthController {
         return Map.of(
             "status", "UP",
             "service", "worker-service",
+            "errors", workerService.getJobsFailed(),
             "jobs_processed", workerService.getJobsProcessed(),
             "jobs_failed", workerService.getJobsFailed(),
             "memory_mb", workerService.getMemoryUsage(),
+            "cache_size", 0,
             "leak_size", workerService.getLeakSize(),
             "processing_time_ms", workerService.getProcessingTime()
         );
@@ -47,6 +50,8 @@ public class HealthController {
             @RequestParam(required = false) Integer leakMultiplier,
             @RequestParam(required = false) Long extraDelayMs,
             @RequestParam(required = false) Boolean failureModeEnabled,
+            @RequestParam(required = false) Integer poisonBatchFailures,
+            @RequestParam(required = false) Boolean autoChaosEnabled,
             @RequestParam(required = false, defaultValue = "false") boolean clearLeak
     ) {
         if (leakMultiplier != null) {
@@ -57,6 +62,12 @@ public class HealthController {
         }
         if (failureModeEnabled != null) {
             workerService.setFailureModeEnabled(failureModeEnabled);
+        }
+        if (poisonBatchFailures != null) {
+            workerService.injectPoisonBatchFailures(poisonBatchFailures);
+        }
+        if (autoChaosEnabled != null) {
+            workerService.setAutoChaosEnabled(autoChaosEnabled);
         }
         if (clearLeak) {
             workerService.clearLeak();
