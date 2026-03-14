@@ -1,0 +1,10 @@
+# UAC Learned Recipe: WORKER_POISON_BATCH_EXCEPTION
+
+- Generated: 2026-03-14T07:28:26.387685Z
+- Source file: UnknownSource.java
+- Context: Detected from log rule: WorkerPoisonBatchException
+
+## Suggested Safe Actions
+1. Add defensive guards around risky operations.
+2. Add structured error logging and correlation IDs.
+3. Add regression tests for this anomaly signature.
